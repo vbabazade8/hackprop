@@ -77,7 +77,7 @@ To change the knowledge base, edit `data/kb/*.jsonl` and run `python scripts/bui
 
 ## Team and credits
 
-The original hackathon project: Emil (backend, LLM integration, purchase logic), Vahid (frontend), Ismayil (frontend and presentation). The local RAG edition was made afterwards with Claude Code.
+The original hackathon project: Emil (backend, LLM integration, purchase logic), Vahid (frontend), Ismayil (frontend and presentation).
 
 - The knowledge base (`data/kb`) and the account simulator (`sim/`) come from the HackProp organizers' kit; the BM25 search in `app/kb.py` is adapted from its `starter.py`.
 - `intfloat/multilingual-e5-small` (MIT), ONNX Runtime, FastAPI, Uvicorn, Pydantic, httpx, NumPy, SentencePiece. Geist font (SIL Open Font License).
