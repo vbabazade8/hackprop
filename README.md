@@ -1,5 +1,7 @@
 # HackProp assistant: local RAG edition
 
+**Live demo: [hackprop-mauve.vercel.app](https://hackprop-mauve.vercel.app/)**
+
 A chat assistant in Azerbaijani for prepaid mobile subscribers. It answers questions about tariffs, balance, blocked lines and roaming from a knowledge base, and buys an internet pack on a test account after a clear "yes".
 
 **No LLM, no API keys, no cost per message.** Retrieval runs on the CPU with a small open embedding model, and answers are taken word for word from the knowledge base.
