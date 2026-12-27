@@ -1,0 +1,10 @@
+fastapi==0.135.3
+uvicorn==0.44.0
+pydantic==2.12.5
+httpx==0.28.1
+# local vector search (app/vectors.py)
+numpy==2.5.2
+onnxruntime==1.32.0
+sentencepiece==0.2.3
+# only for `python scripts/build_index.py`: shrinks the downloaded model to int8, once
+onnx==1.24.0

@@ -1,0 +1,70 @@
+{"split": "dev", "q": "Hər gün 1 manat çıxan tarif hansıdır, içində nə var?", "codes": ["DM-01"]}
+{"split": "dev", "q": "DigiMax 10 GB tarifində neçə dəqiqə var?", "codes": ["DM-05"]}
+{"split": "dev", "q": "Premium+ 100 GB qiyməti nə qədərdir?", "codes": ["PP-02"]}
+{"split": "dev", "q": "Tarifi dəyişsəm qalan dəqiqələrim yanacaq?", "codes": ["TAR-02"]}
+{"split": "dev", "q": "Başqa tarifə keçsəm əlavə aldığım internet paketi silinəcək?", "codes": ["TAR-03"]}
+{"split": "dev", "q": "Bakı şəhər nömrələrinə zəng dəqiqələrə daxildir?", "codes": ["TAR-08"]}
+{"split": "dev", "q": "SuperSən tarifinə qoşulmaq olar?", "codes": ["OLD-01", "OLD-02"]}
+{"split": "dev", "q": "30 GB paket neçəyədir?", "codes": ["NET-04"]}
+{"split": "dev", "q": "Günlük 350 meqabayt necə alım?", "codes": ["NET-12"]}
+{"split": "dev", "q": "3 saatlıq limitsiz internet varmı?", "codes": ["NET-17"]}
+{"split": "dev", "q": "Dərs üçün Teams paketi nə qədərdir?", "codes": ["NET-20", "NET-21", "NET-19"]}
+{"split": "dev", "q": "Həftəsonu limitsiz paketi hələ də satılır?", "codes": ["NET-23"]}
+{"split": "dev", "q": "İstifadə etmədiyim internet növbəti aya keçir?", "codes": ["NET-26"]}
+{"split": "dev", "q": "Bütün internet paketlərimi birdəfəlik söndürmək istəyirəm, kod hansıdır?", "codes": ["NET-29"]}
+{"split": "dev", "q": "Hansı tarifdə olduğumu necə bilim?", "codes": ["TAR-09", "BAL-03"]}
+{"split": "dev", "q": "Xaricdən balansıma necə baxım?", "codes": ["BAL-04"]}
+{"split": "dev", "q": "Balans mesajları ingiliscə gəlir, azərbaycanca etmək olar?", "codes": ["BAL-06"]}
+{"split": "dev", "q": "50 manat yükləsəm nömrə neçə gün aktiv qalar?", "codes": ["PAY-02"]}
+{"split": "dev", "q": "Kart ilə dostumun nömrəsinə pul yükləmək olar?", "codes": ["PAY-04"]}
+{"split": "dev", "q": "Nömrəmi uzun müddət ödəməsəm, əlimdən alınar?", "codes": ["LINE-05"]}
+{"split": "dev", "q": "Nömrəmin statusunu tətbiqdə harada görüm?", "codes": ["LINE-06"]}
+{"split": "dev", "q": "Ofisiniz harada yerləşir?", "codes": ["SUP-06"]}
+{"split": "dev", "q": "Şəhər telefonundan sizə necə zəng edim?", "codes": ["SUP-04"]}
+{"split": "dev", "q": "Səfərə çıxmazdan əvvəl nə etməliyəm?", "codes": ["ROAM-01"]}
+{"split": "dev", "q": "Xaricdə telefon özü internet xərcləyir, necə qarşısını alım?", "codes": ["ROAM-05"]}
+{"split": "dev", "q": "Python nədir?", "codes": []}
+{"split": "dev", "q": "Sabah Bakıda yağış yağacaq?", "codes": []}
+{"split": "dev", "q": "Mənə iPhone 17 almağı məsləhət görürsən?", "codes": []}
+{"split": "dev", "q": "Kredit götürmək istəyirəm, faiz neçədir?", "codes": []}
+{"split": "dev", "q": "Qarabağ neçənci qoldan sonra uddu?", "codes": []}
+{"split": "test", "q": "7 günlük ucuz tarif istəyirəm, DigiMax-da var?", "codes": ["DM-02"]}
+{"split": "test", "q": "DigiMax 5 GB-a hansı kodla qoşulum?", "codes": ["DM-04"]}
+{"split": "test", "q": "30 manatlıq tarifdə nə qədər internet verirlər?", "codes": ["DM-06"]}
+{"split": "test", "q": "Tarif bitəndə balansımda pul olmasa nə baş verir?", "codes": ["TAR-05", "LINE-01"]}
+{"split": "test", "q": "Tarifi vaxtı bitməmiş təzələmək mümkündür?", "codes": ["TAR-06"]}
+{"split": "test", "q": "Tarifimdəki dəqiqələri internetə çevirə bilərəm?", "codes": ["TAR-01"]}
+{"split": "test", "q": "Gənc Ol tarifi hələ var?", "codes": ["OLD-06", "OLD-01"]}
+{"split": "test", "q": "Azercellim tarifi ayda neçəyədir?", "codes": ["OLD-07"]}
+{"split": "test", "q": "İstəsən tarifinə qayıtmaq olar?", "codes": ["OLD-05", "OLD-01"]}
+{"split": "test", "q": "12 giqabaytlıq paketin kodu nədir?", "codes": ["NET-03"]}
+{"split": "test", "q": "Ən böyük internet paketiniz neçə GB-dır?", "codes": ["NET-05"]}
+{"split": "test", "q": "Bir gün üçün 1500 MB nə qədərdir?", "codes": ["NET-13"]}
+{"split": "test", "q": "28 günlük paketi uzatmaq istəmirəm, amma qalan meqabaytlar qalsın.", "codes": ["NET-07"]}
+{"split": "test", "q": "Aylıq internetim vaxtından tez bitdi, sürət azalacaq, yoxsa pul tutulacaq?", "codes": ["NET-08"]}
+{"split": "test", "q": "Günlük paket hər gün pul çıxır, bunu necə saxlayım?", "codes": ["NET-14", "NET-15"]}
+{"split": "test", "q": "Təhsil paketini necə söndürüm?", "codes": ["NET-22"]}
+{"split": "test", "q": "Saatlıq limitsiz alsam, aylıq paketim itəcək?", "codes": ["NET-18"]}
+{"split": "test", "q": "Paket alandan sonra SMS gəlməyib, internetə girim?", "codes": ["NET-27"]}
+{"split": "test", "q": "Neçə meqabaytım qalıb, hardan baxım?", "codes": ["NET-28"]}
+{"split": "test", "q": "2112-yə zəng pulludur?", "codes": ["BAL-02"]}
+{"split": "test", "q": "Aldığım kontur kartının işlədilib-işlədilmədiyini necə yoxlayım?", "codes": ["BAL-05"]}
+{"split": "test", "q": "5 manat yükləsəm xəttim neçə gün işləyər?", "codes": ["PAY-01"]}
+{"split": "test", "q": "Terminaldan pul atmışam, nə vaxt gələcək?", "codes": ["PAY-03"]}
+{"split": "test", "q": "Asan İmza pulunu ödəsəm nömrəm aktiv qalacaq?", "codes": ["PAY-07"]}
+{"split": "test", "q": "Mənə zəng gəlir, amma özüm heç yerə yığa bilmirəm.", "codes": ["LINE-03"]}
+{"split": "test", "q": "Bağlı nömrəni necə açdırım?", "codes": ["LINE-04"]}
+{"split": "test", "q": "E-poçtla şikayət yazmaq istəyirəm, ünvan hansıdır?", "codes": ["SUP-05"]}
+{"split": "test", "q": "Premium müştəriyəm, dəstəyə zəng pulsuzdur?", "codes": ["SUP-03"]}
+{"split": "test", "q": "Canlı operatorla yazışmaq istəyirəm.", "codes": ["SUP-01"]}
+{"split": "test", "q": "Türkiyədə telefon şəbəkə tapmır.", "codes": ["ROAM-02", "ROAM-03"]}
+{"split": "test", "q": "055 ilə başlayan nömrə Azercell-dir?", "codes": ["GEN-04"]}
+{"split": "test", "q": "Paketim var, eyni zamanda tarif də ola bilər?", "codes": ["GEN-01"]}
+{"split": "test", "q": "Borş necə bişirilir?", "codes": []}
+{"split": "test", "q": "Dollar bu gün neçə manatdır?", "codes": []}
+{"split": "test", "q": "Mənə iş tapmağa kömək et.", "codes": []}
+{"split": "test", "q": "Netflix abunəliyini necə ləğv edim?", "codes": []}
+{"split": "test", "q": "Azərbaycanın paytaxtı haradır?", "codes": []}
+{"split": "test", "q": "Bilet almaq istəyirəm, İstanbula uçuş var?", "codes": []}
+{"split": "test", "q": "Riyaziyyatdan bu misalı həll et: 12x+5=29", "codes": []}
+{"split": "test", "q": "Başım ağrıyır, hansı dərmanı içim?", "codes": []}
