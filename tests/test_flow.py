@@ -1063,6 +1063,13 @@ class Http(unittest.TestCase):
         finally:
             hp.account, decide.decide = orig
 
+    def test_page_gets_the_starting_balance_of_every_test_account(self):
+        from fastapi.testclient import TestClient
+        from app import main
+        d = TestClient(main.app).get("/api/accounts").json()
+        self.assertEqual((d["split"]["mobile_q"], d["split"]["wallet_q"]), (600, 500))
+        self.assertFalse([n for n, a in d.items() if "fault" in a])
+
     def test_chat_always_200_on_crash_or_hang(self):
         import time as _t
         from fastapi.testclient import TestClient

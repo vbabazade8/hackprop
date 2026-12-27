@@ -1,5 +1,6 @@
 """HTTP layer: POST /chat, plus the chat UI and its practice-mode helpers."""
 import asyncio
+import json
 import logging
 import os
 import threading
@@ -128,6 +129,13 @@ def index():
 def kb_titles():
     rows = kb.rows(("core", "policy", "optional"))
     return {sid: {"title": r["title"], "text": r["text"]} for sid, r in rows.items()}
+
+
+@app.get("/api/accounts")
+def test_accounts():
+    """The test accounts as a new chat starts with them, so the page shows a balance before the first message."""
+    accounts = json.loads((ROOT / "sim" / "accounts.json").read_text(encoding="utf-8"))
+    return {name: {k: v for k, v in a.items() if k != "fault"} for name, a in accounts.items()}
 
 
 _last_turn = {}  # ui session -> last turn JSON (kept server-side, token never sent to the browser)

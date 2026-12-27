@@ -406,7 +406,7 @@ button:disabled { cursor: default; }
     <section aria-label="Balans">
       <div class="bal-label">Mobil balans <span class="delta num" data-delta hidden></span></div>
       <div class="bal-num"><b class="num" id="mobNum"><span class="skel"></span></b><span>AZN</span></div>
-      <p class="hero-note" id="heroNote">Balans ilk mesajdan sonra görünəcək.</p>
+      <p class="hero-note" id="heroNote">Balans yüklənir…</p>
     </section>
     <div class="wal" id="walRow" hidden>
       <div><small>Pulqabı</small><div class="amt"><b class="num" id="walNum">–</b><span>AZN</span></div></div>
@@ -586,7 +586,7 @@ function save() {
   try { localStorage.setItem(STORE, JSON.stringify(slim)); } catch (e) { /* storage full */ }
   renderHistory();
 }
-let kb = {}, busy = false, busyLabel = "", busySince = 0, busyTimer = null, animateFrom = Infinity;
+let kb = {}, preview = {}, busy = false, busyLabel = "", busySince = 0, busyTimer = null, animateFrom = Infinity;
 let celebrateUntil = 0, flashUntil = 0, flashData = null, flashTimer = null, seenEvents = chat.events.length;
 
 /* ---------- API ---------- */
@@ -693,7 +693,7 @@ function tween(key, nodes, from, to, delay = 0) {
   }, delay);
 }
 function renderAccount() {
-  const a = chat.account;
+  const a = chat.account || (chat.sessionId ? null : preview[chat.fixture]); // before the first message: the test account as it will start
   document.querySelectorAll("[data-fx]").forEach((n) => (n.textContent = chat.fixture));
   document.querySelectorAll("[data-fx-hint]").forEach((n) => (n.textContent = HINT[chat.fixture] || ""));
   $("chatTitle").textContent = chat.messages.length ? (chat.title || titleOf(chat)) : "Yeni söhbət";
@@ -1166,6 +1166,7 @@ document.addEventListener("keydown", (e) => {
 renderHistory();
 render(false);
 checkHealth(); setInterval(checkHealth, 20000);
+api("/api/accounts").then((d) => { preview = d || {}; renderAccount(); }).catch(() => {});
 api("/api/kb").then((d) => { kb = d || {}; renderAccount(); renderThread(); }).catch(() => {});
 if (chat.sessionId) refreshState();
 if (finePointer) $("input").focus({ preventScroll: true });
