@@ -9,3 +9,4 @@ tests
 .DS_Store
 models
 .venv
+data/snapshot.key

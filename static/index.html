@@ -990,6 +990,7 @@ function offerOf(d) {
 function applyResult(d, retried) {
   const pBefore = chat.purchases || 0;
   if (d.session_id) chat.sessionId = d.session_id;
+  if (d.snapshot) chat.snapshot = d.snapshot; // the session itself, for a host that forgets it (app/snapshot.py)
   if (d.account) chat.account = d.account;
   if (d.purchases != null) chat.purchases = d.purchases;
   const paid = d.purchases != null && d.purchases > pBefore;
@@ -1041,7 +1042,7 @@ async function send(text) {
   chat.messages.push({ role: "user", text });
   chat.updatedAt = Date.now();
   $("input").value = ""; autosize();
-  const body = chat.sessionId ? { message: text, session_id: chat.sessionId } : { message: text, session_id: null, fixture: chat.fixture };
+  const body = chat.sessionId ? { message: text, session_id: chat.sessionId, snapshot: chat.snapshot } : { message: text, session_id: null, fixture: chat.fixture };
   save();
   await run("Cavab hazırlanır", async () => applyResult(await api("/api/ui/send", body), false), text, chat.messages.length - 1);
 }
@@ -1062,7 +1063,7 @@ async function refreshState() {
   if (!chat.sessionId) return;
   const sid = chat.sessionId;
   try {
-    const d = await api("/api/ui/state", { session_id: sid }, 8000);
+    const d = await api("/api/ui/state", { session_id: sid, snapshot: chat.snapshot }, 8000);
     if (sid !== chat.sessionId) return;
     if (d.account) chat.account = d.account;
     if (d.purchases != null) chat.purchases = d.purchases;

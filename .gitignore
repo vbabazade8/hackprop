@@ -8,3 +8,5 @@ var/
 models/
 dist/
 .venv/
+data/snapshot.key
+.vercel/

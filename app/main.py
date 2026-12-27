@@ -1,6 +1,7 @@
 """HTTP layer: POST /chat, plus the chat UI and its practice-mode helpers."""
 import asyncio
 import logging
+import os
 import threading
 import time
 from collections import deque
@@ -12,7 +13,7 @@ from fastapi import Depends, FastAPI, Request
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import assistant, hp, kb, rag, redact, store
+from . import assistant, hp, kb, rag, redact, snapshot, store
 from .config import HP_URL, PRACTICE_PROXY, PRACTICE_URL, ROOT
 from .engine import PACKS
 
@@ -96,6 +97,8 @@ async def _rate_limited(_request: Request, e: RateLimited):
 
 
 def client_ip(request: Request) -> str:
+    if os.getenv("VERCEL"):  # set by Vercel itself, a visitor cannot forge it there
+        return request.headers.get("x-real-ip") or "unknown"
     return request.headers.get("fly-client-ip") or (request.client.host if request.client else "unknown")
 
 
@@ -146,7 +149,8 @@ def _ui_result(turn: dict, result: dict, elapsed: float, trace: dict):
     state = rep.get("state") if code == 200 else None
     return {"session_id": turn["session_id"], "reply": result["reply"], "source_ids": result["source_ids"],
             "account": state, "purchases": rep.get("purchases") if code == 200 else None, "ms": int(elapsed * 1000),
-            "quote": _ui_quote(turn["session_id"]), "trace": trace or None}
+            "quote": _ui_quote(turn["session_id"]), "trace": trace or None,
+            "snapshot": snapshot.dump(turn["session_id"])}
 
 
 @app.post("/api/ui/send", dependencies=UI_LIMIT)
@@ -158,9 +162,12 @@ def ui_send(body: dict):
     payload = {"message": redact.redact(message)[0]}
     if body.get("session_id"):
         payload["session_id"] = body["session_id"]
+        snapshot.restore(body["session_id"], body.get("snapshot"))
     else:
         payload["fixture"] = body.get("fixture") or "split"
     code, turn = hp.practice_turn(payload)
+    if code == 404:
+        return bad("no_session", 404)
     if code != 200:
         return bad("practice_service_unavailable", 503)
     with _ui_lock:
@@ -184,6 +191,7 @@ def ui_retry(body: dict):
 
 @app.post("/api/ui/state", dependencies=UI_LIMIT)
 def ui_state(body: dict):
+    snapshot.restore(body.get("session_id"), body.get("snapshot"))
     code, rep = hp.practice_report(str(body.get("session_id", "")))
     if code != 200:
         return bad("no_session", 404)

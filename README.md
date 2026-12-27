@@ -69,6 +69,8 @@ Open http://127.0.0.1:8000. `scripts/build_index.py` downloads the embedding mod
 
 Tests: `python -m unittest discover -s tests` (no model or network needed). Benchmark: `python scripts/retrieval_eval.py --misses`. Docker: `docker build -t hackprop . && docker run -p 8080:8080 hackprop`.
 
+Vercel: import the repository, no settings needed. `index.py` runs the chat and the account simulator in one process, `scripts/vercel_build.py` fetches the model at build time. Vercel keeps no files between runs, so the browser carries a signed copy of its own session (`app/snapshot.py`) and a chat continues on any instance.
+
 To change the knowledge base, edit `data/kb/*.jsonl` and run `python scripts/build_index.py`; only changed sections are embedded again.
 
 ## Team and credits
